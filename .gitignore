@@ -1,0 +1,43 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+
+# Django
+*.sqlite3
+backend/media/
+backend/staticfiles/
+
+# Node.js / React
+node_modules/
+dist/
+build/
+.vite/
+npm-debug.log*
+coverage/
+
+# IDEs
+.vscode/
+.idea/
+
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local database files
+mysql_data/
