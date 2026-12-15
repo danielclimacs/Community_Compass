@@ -28,6 +28,7 @@
 }
 
 .saved-page header,
+.saved-toolbar,
 .saved-actions {
   display: flex;
   align-items: center;
@@ -45,9 +46,29 @@
   font-weight: 400;
 }
 
-.saved-page header a {
+.saved-toolbar .primary-button,
+.saved-page .saved-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
   padding: 12px 19px;
   font-size: 0.9375rem;
+}
+
+.saved-page .saved-toolbar button {
+  background: white;
+  color: var(--color-primary-dark);
+  border: 1px solid currentColor;
+}
+
+.saved-page .saved-toolbar button:hover:enabled {
+  background: var(--color-primary-light);
+}
+
+.saved-toolbar button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .saved-count {
@@ -164,6 +185,10 @@
   padding-top: 20px;
 }
 
+.saved-summary {
+  display: none;
+}
+
 @media (max-width: 950px) {
   .saved-page main {
     width: 92%;
@@ -191,5 +216,71 @@
   .saved-details p,
   .saved-details a {
     font-size: 0.9375rem;
+  }
+}
+
+@media print {
+  @page saved-activities {
+    /* Leave no vertical margin for the browser's title and URL. */
+    margin: 0 15mm;
+    font: 11pt Arial, sans-serif;
+
+    @bottom-left {
+      margin-top: -20mm;
+      content: var(--saved-print-time, "");
+    }
+
+    @bottom-right {
+      margin-top: -20mm;
+      content: counter(page) "/" counter(pages);
+    }
+  }
+
+  .saved-page,
+  .saved-page main,
+  .saved-page header,
+  .saved-summary {
+    display: block;
+    background: white;
+    color: black;
+    width: auto;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .saved-page {
+    page: saved-activities;
+    box-decoration-break: clone;
+    padding: 15mm 0 20mm;
+  }
+
+  .saved-page .navbar,
+  .saved-toolbar,
+  .saved-page main > p:not(.saved-count),
+  .saved-count button,
+  .saved-card {
+    display: none;
+  }
+
+  .saved-page h1 {
+    font-size: 22pt;
+  }
+
+  .saved-count {
+    margin: 0 0 12pt;
+    font-size: 12pt;
+  }
+
+  .saved-summary article {
+    break-inside: avoid;
+    border-top: 1pt solid black;
+    padding: 12pt 0;
+    font-size: 13pt;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .saved-summary h2 {
+    font-size: 16pt;
   }
 }

@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Clock, MapPin } from "lucide-react";
+import { Clock, MapPin, Printer } from "lucide-react";
 import Navbar from "../components/Navbar";
 import { upcomingActivities } from "../data/upcomingActivities";
 import "./savedActivities.css";
@@ -42,6 +42,23 @@ function SavedCard({ activity, onRemove }) {
 function SavedActivities() {
   const [saved, setSaved] = useState(initialSaved);
   const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    function updatePrintTime() {
+      const timestamp = new Date().toLocaleString("de-DE", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      }).replace(":", ".");
+      document.documentElement.style.setProperty("--saved-print-time", `"Printed ${timestamp}"`);
+    }
+
+    window.addEventListener("beforeprint", updatePrintTime);
+    return () => {
+      window.removeEventListener("beforeprint", updatePrintTime);
+      document.documentElement.style.removeProperty("--saved-print-time");
+    };
+  }, []);
+
   const visible = saved.filter(({ title, description, location }) =>
     [title, description, location].some(value => value.toLowerCase().includes(query.toLowerCase()))
   );
@@ -52,7 +69,18 @@ function SavedActivities() {
       <main>
         <header>
           <h1>Saved Activities</h1>
-          <Link className="primary-button" to="/activities">Browse Activities</Link>
+          <div className="saved-toolbar">
+            <button
+              type="button"
+              className="primary-button"
+              disabled={!visible.length}
+              onClick={() => window.print()}
+            >
+              <Printer size={18} aria-hidden="true" />
+              {query ? "Print Results" : "Print Summary"}
+            </button>
+            <Link className="primary-button" to="/activities">Browse Activities</Link>
+          </div>
         </header>
         <p>Your favourite activities, all in one place. Come back whenever you’re ready to join.</p>
         <p className="saved-count" role="status">
@@ -66,7 +94,15 @@ function SavedActivities() {
             onRemove={() => setSaved(saved.filter(item => item.id !== activity.id))}
           />
         ))}
-        <p className="saved-hint">Save an activity while browsing to find it here later.</p>
+        <div className="saved-summary">
+          {visible.map(({ id, title, day, month, time, location, description }) => (
+            <article key={id}>
+              <h2>{title}</h2>
+              <p><strong>{day} {month} at {time}</strong> · {location}</p>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
       </main>
     </div>
   );
