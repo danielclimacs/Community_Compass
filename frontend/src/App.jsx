@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Outlet, Routes, Route } from "react-router-dom";
 
 import MainLayout from "./layouts/MainLayout";
 
@@ -8,12 +8,14 @@ import Community from "./pages/Community";
 import Contributors from "./pages/Contributors";
 import SavedEvents from "./pages/SavedEvents";
 import Support from "./pages/Support";
+import AdminArea from "./pages/admin/AdminArea";
 
 function App() {
   return (
     <BrowserRouter>
-      <MainLayout>
-        <Routes>
+      <Routes>
+        <Route path="/admin/*" element={<AdminArea />} />
+        <Route element={<MainLayout><Outlet /></MainLayout>}>
           <Route path="/" element={<Home />} />
 
           <Route path="/events" element={<Events />} />
@@ -21,9 +23,9 @@ function App() {
           <Route path="/contributors" element={<Contributors />} />
           <Route path="/saved" element={<SavedEvents />} />
           <Route path="/support" element={<Support />} />
-
-        </Routes>
-      </MainLayout>
+          <Route path="*" element={null} />
+        </Route>
+      </Routes>
     </BrowserRouter>
   );
 }
