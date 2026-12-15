@@ -17,7 +17,7 @@ function Navbar({ endAction, onSearch, searchValue = "" }) {
         </Link>
 
         <div className="nav-links">
-          <Link to="/events">Events</Link>
+          <Link to="/activities">Activities</Link>
           <Link to="/community">Community Page</Link>
           <Link to="/contributors">Contributors</Link>
         </div>
@@ -33,7 +33,7 @@ function Navbar({ endAction, onSearch, searchValue = "" }) {
 
         {endAction ?? <Link to="/saved" className="saved-button">
           <Bookmark size={15} />
-          Saved Events
+          Saved Activities
         </Link>}
 
       </div>
