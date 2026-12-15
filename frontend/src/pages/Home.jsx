@@ -51,7 +51,7 @@ function Hero() {
 
       <div className="hero-content">
         <h1>Hey, We're Here to Help...</h1>
-        <Link to="/support" className="primary-button">
+        <Link to="/resources" className="primary-button">
           I Have Dementia
         </Link>
       </div>

@@ -129,6 +129,19 @@ img {
   color: var(--color-primary);
 }
 
+.nav-links .nav-resources {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.nav-links .nav-resources:hover,
+.nav-resources[aria-current="page"] {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .search-bar {
   display: flex;
   align-items: center;

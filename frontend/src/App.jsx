@@ -37,7 +37,8 @@ function App() {
           <Route path="/community" element={<Community />} />
           <Route path="/contributors" element={<Contributors />} />
           <Route path="/saved" element={<SavedActivities />} />
-          <Route path="/support" element={<Support />} />
+          <Route path="/resources" element={<Support />} />
+          <Route path="/support" element={<Navigate to="/resources" replace />} />
           <Route path="*" element={null} />
         </Route>
       </Routes>

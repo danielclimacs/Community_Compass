@@ -1,6 +1,6 @@
 import { Search, Bookmark } from "lucide-react";
 import logo from "../assets/images/logo.png";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 function Navbar({ endAction, onSearch, searchValue = "" }) {
   function handleSearch(event) {
@@ -20,6 +20,7 @@ function Navbar({ endAction, onSearch, searchValue = "" }) {
           <Link to="/activities">Activities</Link>
           <Link to="/community">Community Page</Link>
           <Link to="/contributors">Contributors</Link>
+          {endAction == null && <NavLink to="/resources" className="nav-resources">Resources</NavLink>}
         </div>
 
         <form
