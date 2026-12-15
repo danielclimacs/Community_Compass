@@ -9,6 +9,7 @@ import Community from "./pages/Community";
 import Contributors from "./pages/Contributors";
 import SavedActivities from "./pages/SavedActivities";
 import Support from "./pages/Support";
+import AuthPage from "./pages/auth/AuthPage";
 import AdminArea from "./pages/admin/AdminArea";
 import OrganiserArea from "./pages/organiser/OrganiserArea";
 
@@ -38,6 +39,8 @@ function App() {
           <Route path="/contributors" element={<Contributors />} />
           <Route path="/saved" element={<SavedActivities />} />
           <Route path="/support" element={<Support />} />
+          <Route path="/login" element={<AuthPage key="login" />} />
+          <Route path="/register" element={<AuthPage key="register" register />} />
           <Route path="*" element={null} />
         </Route>
       </Routes>
