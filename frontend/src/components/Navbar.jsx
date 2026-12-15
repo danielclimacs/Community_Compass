@@ -2,7 +2,12 @@ import { Search, Bookmark } from "lucide-react";
 import logo from "../assets/images/logo.png";
 import { Link } from "react-router-dom";
 
-function Navbar() {
+function Navbar({ endAction, onSearch, searchValue = "" }) {
+  function handleSearch(event) {
+    event.preventDefault();
+    onSearch?.(new FormData(event.currentTarget).get("query").trim());
+  }
+
   return (
     <nav className="navbar">
       <div className="nav-inner">
@@ -12,24 +17,24 @@ function Navbar() {
         </Link>
 
         <div className="nav-links">
-          <Link to="/events">Events</Link>
+          <Link to="/activities">Activities</Link>
           <Link to="/community">Community Page</Link>
           <Link to="/contributors">Contributors</Link>
         </div>
 
         <form
           className="search-bar"
-          onSubmit={(e) => e.preventDefault()}
+          onSubmit={handleSearch}
         >
-          <Search size={16} />
-          <input placeholder="Search..." />
+          <Search size={16} aria-hidden="true" />
+          <input key={searchValue} name="query" aria-label="Search activities" defaultValue={searchValue} placeholder="Search..." />
           <button type="submit">Search</button>
         </form>
 
-        <Link to="/saved" className="saved-button">
+        {endAction ?? <Link to="/saved" className="saved-button">
           <Bookmark size={15} />
-          Saved Events
-        </Link>
+          Saved Activities
+        </Link>}
 
       </div>
     </nav>
