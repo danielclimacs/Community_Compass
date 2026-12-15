@@ -28,6 +28,7 @@ function App() {
       <Routes>
         <Route path="/admin/*" element={<AdminArea />} />
         <Route path="/organiser/*" element={<OrganiserArea />} />
+        <Route path="/saved" element={<SavedActivities />} />
         <Route path="/events/:activityId?" element={<LegacyActivityRoute />} />
         <Route element={<MainLayout><Outlet /></MainLayout>}>
           <Route path="/" element={<Home />} />
@@ -36,7 +37,6 @@ function App() {
           <Route path="/activities/:activityId" element={<ActivityDetails />} />
           <Route path="/community" element={<Community />} />
           <Route path="/contributors" element={<Contributors />} />
-          <Route path="/saved" element={<SavedActivities />} />
           <Route path="/support" element={<Support />} />
           <Route path="*" element={null} />
         </Route>
