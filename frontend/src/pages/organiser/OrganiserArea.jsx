@@ -46,7 +46,7 @@ export default function OrganiserArea() {
       description: fields.description,
       date: `${fields.date}T${fields.time}:00`,
       location: fields.district ? `${fields.venue}, ${fields.district}` : fields.venue,
-      cost: fields.cost === "" ? "0.00" : fields.cost,
+      cost: fields.cost === "" ? null : fields.cost,
     };
 
     try {

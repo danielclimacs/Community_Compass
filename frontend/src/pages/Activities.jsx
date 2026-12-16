@@ -208,9 +208,9 @@ function Activities() {
       // Cost
       const matchesCost =
         selectedCost === "Any price" ||
-        activity.cost === null ||
-        activity.cost === undefined ||
-        Number(activity.cost) === 0;
+        (activity.cost !== null &&
+          activity.cost !== undefined &&
+          Number(activity.cost) === 0);
 
       return (
         matchesSearch &&

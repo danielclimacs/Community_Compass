@@ -23,6 +23,9 @@ export default function OrganiserDashboard({ activities, query, notice, onConfir
         <h1>Organiser Dashboard</h1>
         <p>Manage your activities and keep your information up to date.</p>
       </header>
+      <p className="admin-notice" role="note">
+        Confirming an activity is a local demo action and is not saved to the backend.
+      </p>
       <div ref={feedback} tabIndex={-1} role="status">{notice && <p className="admin-notice">{notice}</p>}</div>
       <section className="admin-panel" aria-labelledby="organiser-list-heading">
         <h2 className="admin-panel-heading" id="organiser-list-heading">My Activities</h2>

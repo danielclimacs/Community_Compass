@@ -1,5 +1,24 @@
-export async function apiRequest(endpoint) {
-  const response = await fetch(endpoint);
+export async function apiRequest(endpoint, options = {}) {
+  const headers = new Headers(options.headers);
+  const method = (options.method || "GET").toUpperCase();
+  const safeMethods = ["GET", "HEAD", "OPTIONS", "TRACE"];
+
+  if (options.body && !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
+  }
+
+  const csrfCookie = typeof document === "undefined"
+    ? null
+    : document.cookie.split("; ").find((cookie) => cookie.startsWith("csrftoken="));
+  if (!safeMethods.includes(method) && csrfCookie && !headers.has("X-CSRFToken")) {
+    headers.set("X-CSRFToken", csrfCookie.slice("csrftoken=".length));
+  }
+
+  const response = await fetch(endpoint, {
+    credentials: "same-origin",
+    ...options,
+    headers,
+  });
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {

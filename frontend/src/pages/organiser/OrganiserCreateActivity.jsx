@@ -37,6 +37,9 @@ export default function OrganiserCreateActivity({ activity, onSave }) {
   return (
     <>
       <header className="admin-page-heading organiser-form-heading"><h1>{activity ? "Edit Activity" : "Create Activity"}</h1></header>
+      <p className="admin-notice" role="note">
+        Category, accessibility, support and source-link fields are not saved yet.
+      </p>
       <form className="organiser-form admin-panel" onSubmit={submit}>
         {error && <p className="organiser-form-error" role="alert">{error}</p>}
         <div className="organiser-form-row">

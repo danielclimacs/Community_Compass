@@ -19,6 +19,9 @@ function AdminPendingDashboard({ activities, query, approved = false, notice }) 
         <h1>Admin Review</h1>
         <p>Review and approve activities submitted by organisers</p>
       </header>
+      <p className="admin-notice" role="note">
+        Sample activities are demo data; review decisions are saved only in this browser, not in the backend.
+      </p>
       {notice && <p className="admin-notice" role="status">{notice}</p>}
       <section className="admin-panel" aria-labelledby="admin-activity-list-title">
         <h2 className="admin-panel-heading" id="admin-activity-list-title">
