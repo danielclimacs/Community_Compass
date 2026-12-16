@@ -9,6 +9,7 @@ import {
   Mail,
   Heart,
   Printer,
+  ArrowLeft,
 } from "lucide-react";
 import { apiRequest } from "../services/api";
 
@@ -63,9 +64,22 @@ export default function ActivityDetails() {
   const date = activity ? new Date(activity.date) : null;
   const hasContactDetails = organiser?.phone_number || organiser?.email;
 
+  useEffect(() => {
+    if (activity?.title) {
+      document.title = `${activity.title} | Activity`;
+    } else if (error?.status === 404) {
+      document.title = "Activity not found | Activity";
+    }
+  }, [activity, error]);
+
   return (
     <main className="activity-details-page">
       <div className="activity-details-container">
+        <Link to="/activities" className="back-to-activities">
+          <ArrowLeft size={16} aria-hidden="true" />
+          <span>Back to activities</span>
+        </Link>
+
         {loading && <p role="status">Loading activity...</p>}
         {!loading && error?.status === 404 && <h1>Activity not found</h1>}
         {!loading && error && error.status !== 404 && (
@@ -172,10 +186,6 @@ export default function ActivityDetails() {
             </section>
           </>
         )}
-
-        <Link to="/activities" className="back-to-activities">
-          Back to activities
-        </Link>
 
       </div>
     </main>

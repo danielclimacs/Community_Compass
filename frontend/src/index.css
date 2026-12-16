@@ -129,6 +129,13 @@ img {
   color: var(--color-primary);
 }
 
+.nav-links a.active {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
 .search-bar {
   display: flex;
   align-items: center;
@@ -993,14 +1000,22 @@ img {
 /* Back link */
 
 .back-to-activities {
-  display: inline-block;
-  margin: 25px 35px 0;
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 9px 14px;
+  border: 1px solid var(--color-primary-dark);
+  border-radius: 22px;
+  background: white;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--color-primary-dark);
+  text-decoration: none;
 }
 
 .back-to-activities:hover {
-  text-decoration: underline;
+  background: var(--color-primary-light);
 }
 
 /* Responsive */
@@ -1049,9 +1064,6 @@ img {
     min-height: auto;
   }
 
-  .back-to-activities {
-    margin-left: 0;
-  }
 }
 
 /* Print styling */
@@ -1072,5 +1084,195 @@ img {
   .information-card {
     border: 1px solid #ddd;
     box-shadow: none;
+  }
+}
+
+/* =========================================
+   ACTIVITIES FILTER PANEL
+========================================= */
+
+.filter-button.filter-active {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+.activity-filter-panel {
+  background: white;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin: -10px 0 25px;
+  box-shadow: 0 3px 8px #00000012;
+  animation: filterAppear 0.2s ease;
+}
+
+@keyframes filterAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Panel header */
+
+.filter-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eeeeee;
+  margin-bottom: 17px;
+}
+
+.filter-panel-header h2 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.filter-panel-header button {
+  background: none;
+  border: none;
+  color: var(--color-primary-dark);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Filter groups */
+
+.filter-group {
+  margin-bottom: 19px;
+}
+
+.filter-group h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-options button {
+  background: white;
+  border: 1px solid #dedede;
+  border-radius: 22px;
+  padding: 7px 13px;
+  font-size: 12px;
+  color: #444;
+  transition: 0.2s;
+}
+
+.filter-options button:hover {
+  border-color: var(--color-primary);
+}
+
+.filter-options button.selected {
+  background: #edf4e7;
+  border-color: var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+/* Date range */
+
+.filter-date-range {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.filter-date-range label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  padding: 7px 10px;
+  flex: 1;
+  font-size: 11px;
+  color: #777;
+}
+
+.filter-date-range input {
+  border: none;
+  outline: none;
+  min-width: 0;
+  flex: 1;
+  font-size: 11px;
+}
+
+/* Location dropdown */
+
+.filter-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  background: white;
+  font-size: 12px;
+  color: #444;
+  outline: none;
+}
+
+.filter-group select:focus {
+  border-color: var(--color-primary);
+}
+
+/* Filter actions */
+
+.filter-panel-actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid #eeeeee;
+}
+
+.reset-filter-button,
+.apply-filter-button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 22px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.reset-filter-button {
+  background: white;
+  border: 1px solid #dedede;
+  color: #333;
+}
+
+.apply-filter-button {
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  color: white;
+}
+
+.apply-filter-button:hover {
+  background: var(--color-primary-dark);
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .activity-filter-panel {
+    padding: 17px;
+  }
+
+  .filter-date-range {
+    flex-direction: column;
+  }
+
+  .filter-options {
+    gap: 7px;
   }
 }
