@@ -129,6 +129,13 @@ img {
   color: var(--color-primary);
 }
 
+.nav-links a.active {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
 .search-bar {
   display: flex;
   align-items: center;
@@ -445,6 +452,15 @@ img {
   color: var(--color-text-muted);
 }
 
+.activity-detail-image {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
 /* =========================================
    10. RESPONSIVE DESIGN
 ========================================= */
@@ -512,5 +528,780 @@ img {
 
   .activities-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================
+   ACTIVITIES PAGE
+========================================= */
+
+.activities-page {
+  background: #f5f5ee;
+  min-height: 100vh;
+  padding: 28px 0 45px;
+}
+
+.activities-page-container {
+  width: min(1100px, 90%);
+  margin: 0 auto;
+}
+
+.activities-page-title {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 400;
+  color: var(--color-text);
+  margin-bottom: 25px;
+}
+
+/* Search and filter toolbar */
+
+.activities-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.filter-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  background: white;
+  border: 1px solid #dddddd;
+  border-radius: 22px;
+  font-size: 12px;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.filter-button:hover {
+  background: #f0f0f0;
+}
+
+.activity-search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 9px;
+  padding: 9px 13px;
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 25px;
+  color: #777;
+}
+
+.activity-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 12px;
+  background: transparent;
+}
+
+.activity-search-button {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 20px;
+  font-size: 12px;
+}
+
+.activity-search-button:hover,
+.activity-register-button:hover {
+  background: var(--color-primary-dark);
+}
+
+/* Activity list */
+
+.activities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.activity-list-card {
+  display: flex;
+  min-height: 145px;
+  background: white;
+  border: 1px solid #dedede;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+/* Activity image */
+
+.activity-list-image {
+  position: relative;
+  flex: 0 0 31%;
+  min-height: 145px;
+  background: #e4e9e1;
+}
+
+.activity-list-image img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+
+.activity-date-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--color-primary-dark);
+  color: white;
+  width: 42px;
+  min-height: 62px;
+  padding: 8px 5px;
+  border-radius: 0 0 7px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+}
+
+.activity-date-badge strong {
+  font-size: 16px;
+}
+
+/* Activity information */
+
+.activity-list-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 13px 17px 11px;
+}
+
+.activity-list-details h2 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 9px;
+  color: #171717;
+}
+
+.activity-list-details p {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #999;
+  max-width: 550px;
+  margin-bottom: 9px;
+}
+
+.activity-learn-more {
+  display: inline-block;
+  font-size: 10px;
+  color: #222;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.activity-learn-more:hover {
+  color: var(--color-primary);
+}
+
+/* Card footer */
+
+.activity-list-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.activity-list-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.activity-list-info span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #333;
+}
+
+.activity-list-info svg {
+  flex-shrink: 0;
+}
+
+.activity-register-button {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 7px 13px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* Pagination */
+
+.activities-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.activities-pagination button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 23px;
+  height: 25px;
+  padding: 4px 6px;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  font-size: 11px;
+  color: #333;
+}
+
+.activities-pagination button:disabled {
+  color: #aaa;
+  cursor: default;
+}
+
+.activities-pagination button.active-page {
+  background: #333;
+  color: white;
+}
+
+.activities-pagination span {
+  font-size: 12px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 650px) {
+  .activities-page {
+    padding-top: 22px;
+  }
+
+  .activities-toolbar {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .activity-search {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .activity-list-card {
+    flex-direction: column;
+  }
+
+  .activity-list-image {
+    flex: none;
+    height: 180px;
+  }
+
+  .activity-list-content {
+    min-height: 150px;
+  }
+
+  .activity-list-details p {
+    font-size: 12px;
+  }
+
+  .activity-list-footer {
+    align-items: flex-end;
+  }
+
+  .activity-list-info {
+    gap: 9px;
+  }
+
+  .activities-pagination {
+    gap: 5px;
+  }
+}
+
+
+/* =========================================
+   ACTIVITY DETAILS PAGE
+========================================= */
+
+.activity-details-page {
+  min-height: 100vh;
+  background: #f5f5ee;
+  padding: 45px 0 60px;
+}
+
+.activity-details-container {
+  width: min(1050px, 88%);
+  margin: 0 auto;
+}
+
+/* Activity overview */
+
+.activity-overview {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  margin-bottom: 25px;
+}
+
+.activity-overview-image {
+  flex: 0 0 260px;
+  height: 225px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.activity-overview-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.activity-overview-content {
+  flex: 1;
+}
+
+.activity-overview-content h1 {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #171717;
+}
+
+/* Category and price badges */
+
+.activity-tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.activity-tag {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.category-tag {
+  background: #dcebd0;
+  color: #35582b;
+}
+
+.free-tag {
+  background: #dcefe9;
+  color: #34745d;
+}
+
+.activity-overview-description {
+  max-width: 500px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #454545;
+  margin-bottom: 17px;
+}
+
+/* Action buttons */
+
+.activity-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.save-activity-button,
+.print-details-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 22px;
+  font-size: 12px;
+  box-shadow: 0 2px 4px #00000015;
+}
+
+.save-activity-button {
+  background: var(--color-primary);
+  color: white;
+  border: 1px solid var(--color-primary);
+}
+
+.print-details-button {
+  background: white;
+  color: #333;
+  border: 1px solid #cccccc;
+}
+
+.save-activity-button:hover {
+  background: var(--color-primary-dark);
+}
+
+.print-details-button:hover {
+  background: #f0f0f0;
+}
+
+/* Information cards */
+
+.activity-information-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 35px;
+  margin: 0 35px;
+}
+
+.information-card {
+  background: white;
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: 0 2px 5px #00000008;
+  min-height: 225px;
+}
+
+.information-card h2 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.information-divider {
+  height: 1px;
+  background: #d8d8d8;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+/* Information list */
+
+.information-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.information-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12px;
+  color: #333;
+  line-height: 1.4;
+}
+
+.information-list li svg {
+  flex-shrink: 0;
+  color: #333;
+}
+
+.information-list .organised-by span {
+  display: flex;
+  flex-direction: column;
+}
+
+.information-list .organised-by strong {
+  font-weight: 600;
+}
+
+.organiser-footer {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #333;
+}
+
+/* Back link */
+
+.back-to-activities {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 9px 14px;
+  border: 1px solid var(--color-primary-dark);
+  border-radius: 22px;
+  background: white;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  text-decoration: none;
+}
+
+.back-to-activities:hover {
+  background: var(--color-primary-light);
+}
+
+/* Responsive */
+
+@media (max-width: 750px) {
+  .activity-overview {
+    gap: 20px;
+  }
+
+  .activity-overview-image {
+    flex-basis: 210px;
+    height: 200px;
+  }
+
+  .activity-information-grid {
+    margin: 0;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 550px) {
+  .activity-details-page {
+    padding-top: 25px;
+  }
+
+  .activity-overview {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .activity-overview-image {
+    width: 100%;
+    height: 220px;
+    flex-basis: auto;
+  }
+
+  .activity-overview-content h1 {
+    font-size: 25px;
+  }
+
+  .activity-information-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .information-card {
+    min-height: auto;
+  }
+
+}
+
+/* Print styling */
+
+@media print {
+  .navbar,
+  .footer,
+  .activity-action-buttons,
+  .back-to-activities {
+    display: none !important;
+  }
+
+  .activity-details-page {
+    background: white;
+    padding: 20px;
+  }
+
+  .information-card {
+    border: 1px solid #ddd;
+    box-shadow: none;
+  }
+}
+
+/* =========================================
+   ACTIVITIES FILTER PANEL
+========================================= */
+
+.filter-button.filter-active {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+.activity-filter-panel {
+  background: white;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin: -10px 0 25px;
+  box-shadow: 0 3px 8px #00000012;
+  animation: filterAppear 0.2s ease;
+}
+
+@keyframes filterAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Panel header */
+
+.filter-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eeeeee;
+  margin-bottom: 17px;
+}
+
+.filter-panel-header h2 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.filter-panel-header button {
+  background: none;
+  border: none;
+  color: var(--color-primary-dark);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Filter groups */
+
+.filter-group {
+  margin-bottom: 19px;
+}
+
+.filter-group h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-options button {
+  background: white;
+  border: 1px solid #dedede;
+  border-radius: 22px;
+  padding: 7px 13px;
+  font-size: 12px;
+  color: #444;
+  transition: 0.2s;
+}
+
+.filter-options button:hover {
+  border-color: var(--color-primary);
+}
+
+.filter-options button.selected {
+  background: #edf4e7;
+  border-color: var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+/* Date range */
+
+.filter-date-range {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.filter-date-range label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  padding: 7px 10px;
+  flex: 1;
+  font-size: 11px;
+  color: #777;
+}
+
+.filter-date-range input {
+  border: none;
+  outline: none;
+  min-width: 0;
+  flex: 1;
+  font-size: 11px;
+}
+
+/* Location dropdown */
+
+.filter-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  background: white;
+  font-size: 12px;
+  color: #444;
+  outline: none;
+}
+
+.filter-group select:focus {
+  border-color: var(--color-primary);
+}
+
+/* Filter actions */
+
+.filter-panel-actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid #eeeeee;
+}
+
+.reset-filter-button,
+.apply-filter-button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 22px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.reset-filter-button {
+  background: white;
+  border: 1px solid #dedede;
+  color: #333;
+}
+
+.apply-filter-button {
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  color: white;
+}
+
+.apply-filter-button:hover {
+  background: var(--color-primary-dark);
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .activity-filter-panel {
+    padding: 17px;
+  }
+
+  .filter-date-range {
+    flex-direction: column;
+  }
+
+  .filter-options {
+    gap: 7px;
   }
 }

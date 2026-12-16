@@ -34,7 +34,7 @@ function AdminPendingDashboard({ activities, query, approved = false, notice }) 
                   <p>Submitted by: {activity.organiser}</p>
                   <p className="admin-activity-date">
                     <CalendarDays aria-hidden="true" />
-                    <span><time dateTime={activity.date}>{formatActivityDate(activity.date)}</time> · {activity.time}</span>
+                    <span><time dateTime={activity.date}>{formatActivityDate(activity.date)}</time> | {activity.time}</span>
                   </p>
                 </div>
                 <div className="admin-row-action">

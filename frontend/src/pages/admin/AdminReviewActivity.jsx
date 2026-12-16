@@ -29,7 +29,7 @@ function AdminReviewActivity({ activities, returnTo, onDecision }) {
                 <h2 id="admin-review-title">{activity.title}</h2>
                 <p className="admin-activity-date">
                   <CalendarDays aria-hidden="true" />
-                  <span><time dateTime={activity.date}>{formatActivityDate(activity.date)}</time> · {activity.time}</span>
+                  <span><time dateTime={activity.date}>{formatActivityDate(activity.date)}</time> | {activity.time}</span>
                 </p>
                 <p>Submitted by: {activity.organiser}</p>
               </div>

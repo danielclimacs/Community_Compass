@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Search, Bookmark, LogOut } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import logo from "../assets/images/logo.png";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 function Navbar({ endAction, onSearch, searchValue = "" }) {
   const { status, user, isAdmin, isOrganiser, logout } = useAuth();
@@ -32,9 +32,9 @@ function Navbar({ endAction, onSearch, searchValue = "" }) {
         </Link>
 
         <div className="nav-links">
-          <Link to="/activities">Activities</Link>
-          <Link to="/community">Community Page</Link>
-          <Link to="/contributors">Contributors</Link>
+          <NavLink to="/activities">Activities</NavLink>
+          <NavLink to="/community">Community Page</NavLink>
+          <NavLink to="/contributors">Contributors</NavLink>
           {!endAction && isAdmin && <Link to="/admin">Admin</Link>}
           {!endAction && isOrganiser && <Link to="/organiser">Organiser</Link>}
         </div>

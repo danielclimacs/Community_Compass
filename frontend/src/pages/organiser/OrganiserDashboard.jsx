@@ -8,7 +8,7 @@ export default function OrganiserDashboard({ activities, query, notice, onConfir
   const [selected, setSelected] = useState(null);
   const dialog = useRef(null);
   const feedback = useRef(null);
-  const shown = activities.filter(({ title, venue }) => (title + " " + venue).toLowerCase().includes(query.toLowerCase()));
+  const shown = activities.filter(({ title, venue, location }) => (title + " " + (venue || location || "")).toLowerCase().includes(query.toLowerCase()));
 
   function deleteSelected() {
     dialog.current.close();
@@ -36,7 +36,7 @@ export default function OrganiserDashboard({ activities, query, notice, onConfir
                 <div className="admin-row-details organiser-row-details">
                   <h3>{activity.title}</h3>
                   <div className="organiser-date-status">
-                    <p className="admin-activity-date"><CalendarDays aria-hidden="true" /><time dateTime={activity.date}>{formatActivityDate(activity.date)}</time></p>
+                    <p className="admin-activity-date"><CalendarDays aria-hidden="true" /><time dateTime={activity.date}>{formatActivityDate(activity.date.slice(0, 10))}</time></p>
                     <span className={"admin-status" + (activity.confirmed ? "" : " organiser-status-due")}>
                       {activity.confirmed ? <><Check size={17} aria-hidden="true" /> Published</> : <><Clock size={17} aria-hidden="true" /> Needs Confirmation</>}
                     </span>
