@@ -1,5 +1,4 @@
 import memoryCafe from "../assets/images/admin-memory-cafe.webp";
-import musicAfternoon from "../assets/images/music-afternoon.jpg";
 
 export const upcomingActivities = [
   {
@@ -33,6 +32,6 @@ export const upcomingActivities = [
       "Enjoy familiar songs, gentle music and a chance to connect with others. Come along with family, friends or a carer.",
     time: "13:20",
     location: "Greenwood Hall",
-    image: musicAfternoon
+    image: ""
   }
 ];
