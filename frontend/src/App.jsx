@@ -23,6 +23,7 @@ function LegacyActivityRoute() {
 }
 
 function App() {
+
   return (
     <BrowserRouter>
       <Routes>

@@ -3,6 +3,7 @@ function Activities() {
     <div className="page-container">
       <h1>Upcoming Activities</h1>
       <p>Discover activities in your community.</p>
+
     </div>
   );
 }
