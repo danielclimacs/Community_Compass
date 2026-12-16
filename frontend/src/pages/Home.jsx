@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 
 import hero_person from "../assets/images/hero-person.png";
+import defaultActivityImg from "../assets/images/admin-memory-cafe.webp";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../services/api";
 
@@ -63,7 +64,6 @@ function ActivityCard({ activity }) {
 
   return (
     <article className="activity-card">
-
       <div className="activity-image">
         {activity.image_url && (
           <img src={activity.image_url} alt={activity.title} loading="lazy" />
@@ -94,7 +94,6 @@ function ActivityCard({ activity }) {
           </Link>
         </div>
       </div>
-
     </article>
   );
 }
@@ -137,7 +136,6 @@ function UpcomingActivities() {
   return (
     <section className="activities-section">
       <div className="section-container">
-
         <h2>Upcoming Activities</h2>
 
         {loading && <p role="status">Loading activities...</p>}
@@ -156,7 +154,6 @@ function UpcomingActivities() {
         <Link to="/activities" className="view-all">
           View all activities <ArrowRight size={16} />
         </Link>
-
       </div>
     </section>
   );
