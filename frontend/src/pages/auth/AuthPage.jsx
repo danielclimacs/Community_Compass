@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
+import { useAuth } from "../../auth/AuthContext";
 import { Eye, EyeOff } from "lucide-react";
 import "./auth.css";
 
@@ -34,9 +35,19 @@ function PasswordField({ name, label, placeholder, autoComplete }) {
 
 export default function AuthPage({ register = false }) {
   const [message, setMessage] = useState("");
+  const [pending, setPending] = useState(false);
+  const auth = useAuth();
+  const { state } = useLocation();
 
-  function submit(event) {
+  if (auth.isAuthenticated) {
+    const from = state?.from;
+    const internal = typeof from === "string" && /^\/(?![/\\])/.test(from);
+    return <Navigate to={internal ? from : "/"} replace />;
+  }
+
+  async function submit(event) {
     event.preventDefault();
+    if (pending || auth.status !== "ready") return;
     const form = event.currentTarget;
     const data = new FormData(form);
 
@@ -46,7 +57,23 @@ export default function AuthPage({ register = false }) {
       return;
     }
 
-    setMessage(register ? "Registration is not available yet." : "Sign-in is not available yet.");
+    const email = data.get("email").trim();
+    const password = data.get("password");
+    setPending(true);
+    setMessage("");
+    try {
+      if (register) {
+        await auth.register({ fullName: data.get("fullName"), email, password });
+      } else {
+        await auth.login({ email, password, remember: data.has("remember") });
+      }
+    } catch (error) {
+      const details = Object.values(error.data ?? {}).flat().find(value => typeof value === "string");
+      setMessage(details || (register ? "Couldn’t create your account. Please try again."
+        : "Couldn’t sign in. Check your email and password and try again."));
+    } finally {
+      setPending(false);
+    }
   }
 
   return (
@@ -60,7 +87,7 @@ export default function AuthPage({ register = false }) {
         {register && (
           <div className="auth-field">
             <label htmlFor="fullName">Full Name</label>
-            <input id="fullName" name="fullName" autoComplete="name" placeholder="Enter your full name" required />
+            <input id="fullName" name="fullName" autoComplete="name" pattern=".*\S.*" placeholder="Enter your full name" required />
           </div>
         )}
 
@@ -92,13 +119,18 @@ export default function AuthPage({ register = false }) {
           </div>
         )}
 
+        {auth.status === "failed" && (
+          <p className="auth-message" role="alert">
+            Couldn’t connect to the sign-in service. <button type="button" onClick={auth.retry}>Try again</button>
+          </p>
+        )}
         {message && <p className="auth-message" role="alert">{message}</p>}
-        <button className="primary-button auth-submit" type="submit">
-          {register ? "Create Account" : "Sign In"}
+        <button className="primary-button auth-submit" type="submit" disabled={pending || auth.status !== "ready"}>
+          {pending ? "Please wait…" : register ? "Create Account" : "Sign In"}
         </button>
         <p className="auth-switch">
           {register ? "Already a member? " : "Not a member? "}
-          <Link to={register ? "/login" : "/register"}>{register ? "Sign In" : "Sign Up"}</Link>
+          <Link to={register ? "/login" : "/register"} state={state}>{register ? "Sign In" : "Sign Up"}</Link>
         </p>
       </form>
     </section>

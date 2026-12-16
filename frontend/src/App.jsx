@@ -10,6 +10,7 @@ import Contributors from "./pages/Contributors";
 import SavedActivities from "./pages/SavedActivities";
 import Support from "./pages/Support";
 import AuthPage from "./pages/auth/AuthPage";
+import RequireAuth from "./auth/RequireAuth";
 import AdminArea from "./pages/admin/AdminArea";
 import OrganiserArea from "./pages/organiser/OrganiserArea";
 
@@ -27,8 +28,8 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/admin/*" element={<AdminArea />} />
-        <Route path="/organiser/*" element={<OrganiserArea />} />
+        <Route path="/admin/*" element={<RequireAuth role="admin"><AdminArea /></RequireAuth>} />
+        <Route path="/organiser/*" element={<RequireAuth role="organiser"><OrganiserArea /></RequireAuth>} />
         <Route path="/events/:activityId?" element={<LegacyActivityRoute />} />
         <Route element={<MainLayout><Outlet /></MainLayout>}>
           <Route path="/" element={<Home />} />
@@ -37,7 +38,7 @@ function App() {
           <Route path="/activities/:activityId" element={<ActivityDetails />} />
           <Route path="/community" element={<Community />} />
           <Route path="/contributors" element={<Contributors />} />
-          <Route path="/saved" element={<SavedActivities />} />
+          <Route path="/saved" element={<RequireAuth><SavedActivities /></RequireAuth>} />
           <Route path="/support" element={<Support />} />
           <Route path="/login" element={<AuthPage key="login" />} />
           <Route path="/register" element={<AuthPage key="register" register />} />

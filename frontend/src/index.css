@@ -157,6 +157,31 @@ img {
   cursor: pointer;
 }
 
+.nav-actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.nav-actions .primary-button {
+  display: flex;
+  padding: 12px;
+  background: var(--color-primary-dark);
+}
+
+.nav-actions [role="alert"] {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: white;
+  color: #962525;
+  padding: 12px;
+  box-shadow: var(--shadow-card);
+}
+
 .saved-button {
   display: flex;
   align-items: center;
@@ -446,13 +471,13 @@ img {
   }
 }
 
-@media (max-width: 650px) {
-  .navbar {
+@media (max-width: 1000px) {
+  .navbar, .admin-shell .navbar {
     height: auto;
     padding: 12px 0;
   }
 
-  .nav-inner {
+  .nav-inner, .nav-links {
     flex-wrap: wrap;
   }
 
@@ -461,8 +486,12 @@ img {
     width: 100%;
     justify-content: space-around;
   }
+}
 
+@media (max-width: 650px) {
   .search-bar {
+    order: 2;
+    flex-basis: 100%;
     max-width: none;
   }
 
