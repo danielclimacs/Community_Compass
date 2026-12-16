@@ -99,6 +99,14 @@
   grid-template-rows: 1fr auto;
 }
 
+.saved-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 138px;
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
 .saved-media img {
   width: 100%;
   height: 100%;

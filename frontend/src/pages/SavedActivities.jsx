@@ -1,20 +1,43 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Clock, MapPin, Printer } from "lucide-react";
+import { CalendarDays, Clock, MapPin, Printer } from "lucide-react";
 import Navbar from "../components/Navbar";
-import { upcomingActivities } from "../data/upcomingActivities";
+import { getSavedActivities, removeSavedActivity } from "../services/savedActivities";
 import "./savedActivities.css";
 
-const initialSaved = upcomingActivities.filter(({ id }) => id === 1 || id === 3);
+function formatActivity(activity) {
+  const date = new Date(activity.date);
+  return {
+    ...activity,
+    month: date.toLocaleDateString("en-GB", { month: "short" }),
+    day: date.toLocaleDateString("en-GB", { day: "2-digit" }),
+    time: date.toLocaleTimeString("en-GB", { timeStyle: "short" }),
+  };
+}
 
 function SavedCard({ activity, onRemove }) {
   const [showNotice, setShowNotice] = useState(false);
+  const [removal, setRemoval] = useState("idle");
   const { id, title, description, image, month, day, time, location } = activity;
+
+  async function handleRemove() {
+    setRemoval("pending");
+    try {
+      await removeSavedActivity(id);
+      onRemove();
+    } catch {
+      setRemoval("failed");
+    }
+  }
 
   return (
     <article className="saved-card">
       <div className="saved-media">
-        <img src={image} alt="" />
+        {image ? <img src={image} alt="" /> : (
+          <div className="saved-placeholder" aria-hidden="true">
+            <CalendarDays size={48} strokeWidth={1.4} />
+          </div>
+        )}
         <span className="saved-date">{month}<br />{day}</span>
         <div className="saved-meta">
           <span><Clock size={23} strokeWidth={1.4} aria-hidden="true" />{time}</span>
@@ -26,13 +49,16 @@ function SavedCard({ activity, onRemove }) {
         <p>{description}</p>
         <Link to={`/activities/${id}`} aria-label={`Learn more about ${title}`}>Learn More</Link>
         <div className="saved-actions">
-          <button type="button" onClick={onRemove} aria-label={`Remove ${title} from saved`}>
-            Remove from saved
+          <button type="button" onClick={handleRemove} disabled={removal === "pending"}
+            aria-label={`Remove ${title} from saved`}>
+            {removal === "pending" ? "Removing…" : "Remove from saved"}
           </button>
+          {/* TODO: Replace this button with the (hopefully) reusable RegisterButton component once it’s available. */}
           <button type="button" className="primary-button" onClick={() => setShowNotice(true)}>
             Register
           </button>
         </div>
+        {removal === "failed" && <p role="alert">Couldn’t remove this activity. Please try again.</p>}
         {showNotice && <p role="status">Registration is not available yet.</p>}
       </div>
     </article>
@@ -40,8 +66,24 @@ function SavedCard({ activity, onRemove }) {
 }
 
 function SavedActivities() {
-  const [saved, setSaved] = useState(initialSaved);
+  const [saved, setSaved] = useState([]);
+  const [status, setStatus] = useState("loading");
   const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    if (status !== "loading") return;
+    let ignore = false;
+    getSavedActivities()
+      .then(activities => {
+        if (ignore) return;
+        setSaved(activities.map(formatActivity));
+        setStatus("ready");
+      })
+      .catch(() => {
+        if (!ignore) setStatus("failed");
+      });
+    return () => { ignore = true; };
+  }, [status]);
 
   useEffect(() => {
     function updatePrintTime() {
@@ -83,15 +125,24 @@ function SavedActivities() {
           </div>
         </header>
         <p>Your favourite activities, all in one place. Come back whenever you’re ready to join.</p>
-        <p className="saved-count" role="status">
-          {visible.length} saved {visible.length === 1 ? "activity" : "activities"}
-          {query && <> matching “{query}” <button type="button" onClick={() => setQuery("")}>Clear search</button></>}
-        </p>
+        {status === "loading" && <p className="saved-count" role="status">Loading saved activities…</p>}
+        {status === "failed" && (
+          <p className="saved-count" role="alert">
+            Couldn’t load your saved activities.{" "}
+            <button type="button" onClick={() => setStatus("loading")}>Try again</button>
+          </p>
+        )}
+        {status === "ready" && (
+          <p className="saved-count" role="status">
+            {visible.length} saved {visible.length === 1 ? "activity" : "activities"}
+            {query && <> matching “{query}” <button type="button" onClick={() => setQuery("")}>Clear search</button></>}
+          </p>
+        )}
         {visible.map(activity => (
           <SavedCard
             key={activity.id}
             activity={activity}
-            onRemove={() => setSaved(saved.filter(item => item.id !== activity.id))}
+            onRemove={() => setSaved(current => current.filter(item => item.id !== activity.id))}
           />
         ))}
         <div className="saved-summary">
