@@ -15,7 +15,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
 from django.http import JsonResponse
 
 def test_connection(request):
@@ -28,4 +28,5 @@ def test_connection(request):
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/test/', test_connection),
+    path('api/', include('activities.urls')),
 ]
