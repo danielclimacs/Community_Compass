@@ -57,13 +57,13 @@ export default function OrganiserCreateActivity({ activity, onSave }) {
         <fieldset className="organiser-form-group">
           <legend>Date / Time *</legend>
           <div className="organiser-form-split">
-            <input name="date" type="date" aria-label="Activity date" required defaultValue={activity?.date} />
-            <input name="time" type="time" aria-label="Activity time" required defaultValue={activity?.time} />
+            <input name="date" type="date" aria-label="Activity date" required defaultValue={activity?.date?.slice(0, 10)} />
+            <input name="time" type="time" aria-label="Activity time" required defaultValue={activity?.date?.includes("T") ? activity.date.slice(11, 16) : activity?.time} />
           </div>
         </fieldset>
         <div className="organiser-form-row">
           <label htmlFor="organiser-venue">Venue *</label>
-          <input id="organiser-venue" name="venue" required maxLength={200} defaultValue={activity?.venue} />
+          <input id="organiser-venue" name="venue" required maxLength={200} defaultValue={activity?.venue || activity?.location} />
         </div>
         <div className="organiser-form-row">
           <label htmlFor="organiser-district">District</label>

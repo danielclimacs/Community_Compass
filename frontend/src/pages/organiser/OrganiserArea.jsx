@@ -1,16 +1,17 @@
-import { useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { ChevronDown, CreditCard, House, Plus, UserRound } from "lucide-react";
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import Navbar from "../../components/Navbar";
 import OrganiserDashboard from "./OrganiserDashboard";
 import OrganiserCreateActivity from "./OrganiserCreateActivity";
-import { confirmationDate, readOrganiserActivities, storeOrganiserActivities } from "./organiserActivities";
+import { confirmationDate } from "./organiserActivities";
+import { createActivity, deleteActivity as removeActivity, fetchActivities, updateActivity } from "../../services/api";
 import "../admin/admin.css";
 import "./organiser.css";
 
 function EditActivity({ activities, onSave }) {
   const { activityId } = useParams();
-  const activity = activities.find(({ id }) => id === activityId);
+  const activity = activities.find(({ id }) => String(id) === activityId);
   return activity
     ? <OrganiserCreateActivity key={activity.id} activity={activity} onSave={onSave} />
     : <MissingActivity />;
@@ -21,7 +22,7 @@ function MissingActivity() {
 }
 
 export default function OrganiserArea() {
-  const [activities, setActivities] = useState(readOrganiserActivities);
+  const [activities, setActivities] = useState([]);
   const [notice, setNotice] = useState("");
   const [params] = useSearchParams();
   const query = params.get("q") || "";
@@ -29,34 +30,56 @@ export default function OrganiserArea() {
   const { pathname } = useLocation();
   const editing = pathname.startsWith("/organiser/edit/");
 
+  useEffect(() => {
+    fetchActivities({ mine: true })
+      .then((data) => setActivities(data))
+      .catch((err) => setNotice(err.message));
+  }, []);
+
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [pathname]);
 
-  function updateActivities(next, message) {
-    setActivities(next);
-    setNotice(storeOrganiserActivities(next)
-      ? message
-      : message + " Browser storage is unavailable. This change lasts until you reload.");
-  }
+  async function saveActivity(fields, existing) {
+    const payload = {
+      title: fields.title,
+      description: fields.description,
+      date: `${fields.date}T${fields.time}:00`,
+      location: fields.district ? `${fields.venue}, ${fields.district}` : fields.venue,
+      cost: fields.cost === "" ? "0.00" : fields.cost,
+    };
 
-  function saveActivity(fields, existing) {
-    const next = existing
-      ? activities.map((item) => item.id === existing.id ? { ...item, ...fields } : item)
-      : [...activities, { ...fields, id: crypto.randomUUID(), confirmed: confirmationDate() }];
-    updateActivities(next, existing ? "Activity updated." : "Activity saved.");
-    navigate("/organiser", { replace: true });
+    try {
+      if (existing) {
+        const updated = await updateActivity(existing.id, payload);
+        setActivities((prev) => prev.map((item) => (item.id === existing.id ? updated : item)));
+        setNotice("Activity updated.");
+      } else {
+        const created = await createActivity(payload);
+        setActivities((prev) => [...prev, created]);
+        setNotice("Activity saved.");
+      }
+      navigate("/organiser", { replace: true });
+    } catch (err) {
+      setNotice(err.message);
+    }
   }
 
   function confirmActivity(activity) {
-    updateActivities(
-      activities.map((item) => item.id === activity.id ? { ...item, confirmed: confirmationDate() } : item),
-      activity.title + " was confirmed.",
+    setActivities((prev) =>
+      prev.map((item) => (item.id === activity.id ? { ...item, confirmed: confirmationDate() } : item))
     );
+    setNotice(activity.title + " was confirmed.");
   }
 
-  function deleteActivity(activity) {
-    updateActivities(activities.filter(({ id }) => id !== activity.id), activity.title + " was deleted.");
+  async function deleteActivity(activity) {
+    try {
+      await removeActivity(activity.id);
+      setActivities((prev) => prev.filter(({ id }) => id !== activity.id));
+      setNotice(activity.title + " was deleted.");
+    } catch (err) {
+      setNotice(err.message);
+    }
   }
 
   return (
