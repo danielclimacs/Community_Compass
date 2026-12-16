@@ -7,11 +7,18 @@ from rest_framework import viewsets
 from rest_framework.exceptions import ValidationError
 
 from ..models import Activity
-from ..serializers import ActivitySerializer
+from ..permissions import IsOrganiserOwnerOrReadOnly
+from ..serializers.discovery import ActivitySerializer
+from ..serializers.internal import ActivityManageSerializer
 
 
 class ActivityViewSet(viewsets.ModelViewSet):
-    serializer_class = ActivitySerializer
+    permission_classes = [IsOrganiserOwnerOrReadOnly]
+
+    def get_serializer_class(self):
+        if self.action in ("list", "retrieve"):
+            return ActivitySerializer
+        return ActivityManageSerializer
 
     def get_queryset(self):
         queryset = Activity.objects.select_related("organiser").order_by("date")
@@ -37,7 +44,6 @@ class ActivityViewSet(viewsets.ModelViewSet):
         if date_preset == "today":
             queryset = queryset.filter(date__date=today)
         elif date_preset == "this_week":
-            # mon - sun
             start_of_week = today - timedelta(days=today.weekday())
             end_of_week = start_of_week + timedelta(days=6)
             queryset = queryset.filter(date__date__range=[start_of_week, end_of_week])
@@ -76,6 +82,9 @@ class ActivityViewSet(viewsets.ModelViewSet):
                 queryset = queryset.none()
 
         return queryset
+
+    def perform_create(self, serializer):
+        serializer.save(organiser=self.request.user.organiser_profile)
 
     @staticmethod
     def _parse_date(value: str, param_name: str):
