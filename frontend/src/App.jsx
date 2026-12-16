@@ -3,23 +3,24 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
 
 import Home from "./pages/Home";
-import Events from "./pages/Events";
+import Activities from "./pages/Activities";
 import Community from "./pages/Community";
 import Contributors from "./pages/Contributors";
-import SavedEvents from "./pages/SavedEvents";
+import SavedActivities from "./pages/SavedActivities";
 import Support from "./pages/Support";
 
 function App() {
+
   return (
     <BrowserRouter>
       <MainLayout>
         <Routes>
           <Route path="/" element={<Home />} />
-
-          <Route path="/events" element={<Events />} />
+          
+          <Route path="/activities" element={<Activities />} />
           <Route path="/community" element={<Community />} />
           <Route path="/contributors" element={<Contributors />} />
-          <Route path="/saved" element={<SavedEvents />} />
+          <Route path="/saved" element={<SavedActivities />} />
           <Route path="/support" element={<Support />} />
 
         </Routes>

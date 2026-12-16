@@ -9,7 +9,7 @@ import {
 import hero_person from "../assets/images/hero-person.png";
 import { Link } from "react-router-dom";
 
-const events = [
+const activities = [
   {
     id: 1,
     day: "08",
@@ -67,7 +67,7 @@ const faqs = [
       "Activities are intended to be inclusive and welcoming. Please contact the organiser for specific accessibility requirements."
   },
   {
-    question: "Can family members or carers attend events too?",
+    question: "Can family members or carers attend activities too?",
     answer:
       "Yes! Family members and carers are welcome to accompany participants, subject to the activity organiser's arrangements."
   }
@@ -93,35 +93,35 @@ function Hero() {
   );
 }
 
-function EventCard({ event }) {
+function ActivityCard({ activity }) {
   return (
-    <article className="event-card">
+    <article className="activity-card">
 
-      <div className="event-image">
-        <img src={event.image} alt={event.title} />
+      <div className="activity-image">
+        <img src={activity.image} alt={activity.title} />
 
         <div className="date-badge">
-          <span>{event.month}</span>
-          <strong>{event.day}</strong>
+          <span>{activity.month}</span>
+          <strong>{activity.day}</strong>
         </div>
       </div>
 
-      <div className="event-content">
-        <h3>{event.title}</h3>
-        <p>{event.description}</p>
+      <div className="activity-content">
+        <h3>{activity.title}</h3>
+        <p>{activity.description}</p>
 
-        <div className="event-footer">
-          <div className="event-info">
+        <div className="activity-footer">
+          <div className="activity-info">
             <Clock size={17} />
-            <span>{event.time}</span>
+            <span>{activity.time}</span>
           </div>
 
-          <div className="event-info location">
+          <div className="activity-info location">
             <MapPin size={17} />
-            <span>{event.location}</span>
+            <span>{activity.location}</span>
           </div>
 
-          <Link to={`/events/${event.id}`} className="learn-more">
+          <Link to={`/activities/${activity.id}`} className="learn-more">
             Learn More
           </Link>
         </div>
@@ -131,21 +131,21 @@ function EventCard({ event }) {
   );
 }
 
-function UpcomingEvents() {
+function UpcomingActivities() {
   return (
-    <section className="events-section">
+    <section className="activities-section">
       <div className="section-container">
 
-        <h2>Upcoming Events</h2>
+        <h2>Upcoming Activities</h2>
 
-        <div className="events-grid">
-          {events.map((event) => (
-            <EventCard key={event.id} event={event} />
+        <div className="activities-grid">
+          {activities.map((activity) => (
+            <ActivityCard key={activity.id} activity={activity} />
           ))}
         </div>
 
-        <Link to="/events" className="view-all">
-          View all events <ArrowRight size={16} />
+        <Link to="/activities" className="view-all">
+          View all activities <ArrowRight size={16} />
         </Link>
 
       </div>
@@ -202,7 +202,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <UpcomingEvents />
+      <UpcomingActivities />
       <FAQ />
     </>
   );
