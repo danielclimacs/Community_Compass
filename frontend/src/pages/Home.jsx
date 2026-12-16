@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Clock,
   MapPin,
@@ -7,9 +7,9 @@ import {
 } from "lucide-react";
 
 import hero_person from "../assets/images/hero-person.png";
+import defaultActivityImg from "../assets/images/admin-memory-cafe.webp";
 import { Link } from "react-router-dom";
-
-import { upcomingActivities } from "../data/upcomingActivities";
+import { fetchActivities } from "../services/api";
 
 const faqs = [
   {
@@ -60,15 +60,19 @@ function Hero() {
 }
 
 function ActivityCard({ activity }) {
+  const dateObj = new Date(activity.date);
+  const month = dateObj.toLocaleDateString("en-GB", { month: "short" });
+  const day = dateObj.toLocaleDateString("en-GB", { day: "2-digit" });
+  const time = dateObj.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+
   return (
     <article className="activity-card">
-
       <div className="activity-image">
-        <img src={activity.image} alt={activity.title} />
+        <img src={defaultActivityImg} alt={activity.title} />
 
         <div className="date-badge">
-          <span>{activity.month}</span>
-          <strong>{activity.day}</strong>
+          <span>{month}</span>
+          <strong>{day}</strong>
         </div>
       </div>
 
@@ -79,7 +83,7 @@ function ActivityCard({ activity }) {
         <div className="activity-footer">
           <div className="activity-info">
             <Clock size={17} />
-            <span>{activity.time}</span>
+            <span>{time}</span>
           </div>
 
           <div className="activity-info location">
@@ -92,20 +96,26 @@ function ActivityCard({ activity }) {
           </Link>
         </div>
       </div>
-
     </article>
   );
 }
 
 function UpcomingActivities() {
+  const [activities, setActivities] = useState([]);
+
+  useEffect(() => {
+    fetchActivities()
+      .then((data) => setActivities(data.slice(0, 3)))
+      .catch(() => setActivities([]));
+  }, []);
+
   return (
     <section className="activities-section">
       <div className="section-container">
-
         <h2>Upcoming Activities</h2>
 
         <div className="activities-grid">
-          {upcomingActivities.map((activity) => (
+          {activities.map((activity) => (
             <ActivityCard key={activity.id} activity={activity} />
           ))}
         </div>
@@ -113,7 +123,6 @@ function UpcomingActivities() {
         <Link to="/activities" className="view-all">
           View all activities <ArrowRight size={16} />
         </Link>
-
       </div>
     </section>
   );
