@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { BrowserRouter, Navigate, Outlet, Routes, Route, useLocation, useParams } from "react-router-dom";
 
 import MainLayout from "./layouts/MainLayout";
@@ -11,6 +12,42 @@ import SavedActivities from "./pages/SavedActivities";
 import Support from "./pages/Support";
 import AdminArea from "./pages/admin/AdminArea";
 import OrganiserArea from "./pages/organiser/OrganiserArea";
+
+function DocumentTitle() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    if (/^\/activities\/[^/]+\/?$/.test(pathname)) {
+      document.title = "Activity - Community Compass";
+      return;
+    }
+
+    let title = {
+      "/": "Home",
+      "/activities": "Activities",
+      "/community": "Community",
+      "/contributors": "Contributors",
+      "/saved": "Saved Activities",
+      "/support": "Support",
+      "/admin": "Admin",
+      "/admin/approved": "Approved Activities",
+      "/organiser": "Organiser Dashboard",
+      "/organiser/create": "Create Activity",
+    }[pathname];
+
+    if (pathname.startsWith("/admin/review/")) {
+      title = "Review Activity";
+    } else if (pathname.startsWith("/organiser/edit/")) {
+      title = "Edit Activity";
+    }
+
+    document.title = title
+      ? `${title} | Community Compass`
+      : "Community Compass";
+  }, [pathname]);
+
+  return null;
+}
 
 function LegacyActivityRoute() {
   const { activityId } = useParams();
@@ -26,6 +63,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <DocumentTitle />
       <Routes>
         <Route path="/admin/*" element={<AdminArea />} />
         <Route path="/organiser/*" element={<OrganiserArea />} />

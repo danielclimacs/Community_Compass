@@ -9,7 +9,7 @@ import {
 import hero_person from "../assets/images/hero-person.png";
 import defaultActivityImg from "../assets/images/admin-memory-cafe.webp";
 import { Link } from "react-router-dom";
-import { fetchActivities } from "../services/api";
+import { apiRequest } from "../services/api";
 
 const faqs = [
   {
@@ -60,19 +60,17 @@ function Hero() {
 }
 
 function ActivityCard({ activity }) {
-  const dateObj = new Date(activity.date);
-  const month = dateObj.toLocaleDateString("en-GB", { month: "short" });
-  const day = dateObj.toLocaleDateString("en-GB", { day: "2-digit" });
-  const time = dateObj.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  const date = new Date(activity.date);
 
   return (
     <article className="activity-card">
       <div className="activity-image">
-        <img src={defaultActivityImg} alt={activity.title} />
-
+        {activity.image_url && (
+          <img src={activity.image_url} alt={activity.title} loading="lazy" />
+        )}
         <div className="date-badge">
-          <span>{month}</span>
-          <strong>{day}</strong>
+          <span>{date.toLocaleDateString(undefined, { month: "short" })}</span>
+          <strong>{date.toLocaleDateString(undefined, { day: "2-digit" })}</strong>
         </div>
       </div>
 
@@ -83,7 +81,7 @@ function ActivityCard({ activity }) {
         <div className="activity-footer">
           <div className="activity-info">
             <Clock size={17} />
-            <span>{time}</span>
+            <span>{date.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}</span>
           </div>
 
           <div className="activity-info location">
@@ -102,23 +100,56 @@ function ActivityCard({ activity }) {
 
 function UpcomingActivities() {
   const [activities, setActivities] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    fetchActivities()
-      .then((data) => setActivities(data.slice(0, 3)))
-      .catch(() => setActivities([]));
+    let active = true;
+
+    apiRequest("/api/activities/")
+      .then((data) => {
+        if (!Array.isArray(data)) {
+          throw new Error("Unexpected response from the activities API.");
+        }
+        if (active) setActivities(data);
+      })
+      .catch((requestError) => {
+        if (active) setError(requestError.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
   }, []);
+
+  const upcomingActivities = activities
+    .filter((activity) => {
+      const timestamp = Date.parse(activity.date);
+      return Number.isFinite(timestamp) && timestamp >= Date.now();
+    })
+    .sort((first, second) => Date.parse(first.date) - Date.parse(second.date))
+    .slice(0, 3);
 
   return (
     <section className="activities-section">
       <div className="section-container">
         <h2>Upcoming Activities</h2>
 
-        <div className="activities-grid">
-          {activities.map((activity) => (
-            <ActivityCard key={activity.id} activity={activity} />
-          ))}
-        </div>
+        {loading && <p role="status">Loading activities...</p>}
+        {error && <p role="alert">Unable to load activities: {error}</p>}
+        {!loading && !error && upcomingActivities.length === 0 && (
+          <p>No upcoming activities found.</p>
+        )}
+        {!loading && !error && upcomingActivities.length > 0 && (
+          <div className="activities-grid">
+            {upcomingActivities.map((activity) => (
+              <ActivityCard key={activity.id} activity={activity} />
+            ))}
+          </div>
+        )}
 
         <Link to="/activities" className="view-all">
           View all activities <ArrowRight size={16} />

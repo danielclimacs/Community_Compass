@@ -15,6 +15,8 @@ class ActivityManageSerializer(serializers.ModelSerializer):
             "location",
             "organiser",
             "cost",
+            "image_url",
+            "categories",
         ]
         read_only_fields = ["id", "organiser"]
 

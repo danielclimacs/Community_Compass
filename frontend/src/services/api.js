@@ -1,41 +1,11 @@
-function getCsrfToken() {
-  const cookies = document.cookie.split(";");
-  for (let cookie of cookies) {
-    const [key, value] = cookie.trim().split("=");
-    if (key === "csrftoken") {
-      return decodeURIComponent(value);
-    }
-  }
-  return null;
-}
-
-export async function apiRequest(endpoint, options = {}) {
-  const method = (options.method || "GET").toUpperCase();
-  const headers = {
-    "Content-Type": "application/json",
-    ...options.headers,
-  };
-
-  if (!["GET", "HEAD", "OPTIONS"].includes(method)) {
-    const csrfToken = getCsrfToken("csrftoken");
-    if (csrfToken) {
-      headers["X-CSRFToken"] = csrfToken;
-    }
-  }
-
-  const response = await fetch(endpoint, {
-    credentials: "include",
-    ...options,
-    method,
-    headers,
-  });
-
-  if (response.status === 204) return null;
+export async function apiRequest(endpoint) {
+  const response = await fetch(endpoint);
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const message = data.detail || Object.values(data).flat().join(" ") || `API Error: ${response.status}`;
-    throw new Error(message);
+    const error = new Error(`API Error: ${response.status}`);
+    error.status = response.status;
+    throw error;
   }
 
   return data;
