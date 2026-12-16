@@ -21,7 +21,11 @@ class ActivityViewSet(viewsets.ModelViewSet):
         return ActivityManageSerializer
 
     def get_queryset(self):
-        queryset = Activity.objects.select_related("organiser").order_by("date")
+        queryset = (
+            Activity.objects.select_related("organiser")
+            .prefetch_related("categories")
+            .order_by("date")
+        )
         params = self.request.query_params
 
         # keyword search
