@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CalendarDays, Clock, MapPin, Printer } from "lucide-react";
 import Navbar from "../components/Navbar";
-import { getSavedActivities, removeSavedActivity } from "../services/savedActivities";
+import { savedActivities } from "./savedActivitiesData";
 import "./savedActivities.css";
 
 function formatActivity(activity) {
@@ -17,18 +17,7 @@ function formatActivity(activity) {
 
 function SavedCard({ activity, onRemove }) {
   const [showNotice, setShowNotice] = useState(false);
-  const [removal, setRemoval] = useState("idle");
-  const { id, title, description, image, month, day, time, location } = activity;
-
-  async function handleRemove() {
-    setRemoval("pending");
-    try {
-      await removeSavedActivity(id);
-      onRemove();
-    } catch {
-      setRemoval("failed");
-    }
-  }
+  const { id, title, description, image_url: image, month, day, time, location } = activity;
 
   return (
     <article className="saved-card">
@@ -49,16 +38,15 @@ function SavedCard({ activity, onRemove }) {
         <p>{description}</p>
         <Link to={`/activities/${id}`} aria-label={`Learn more about ${title}`}>Learn More</Link>
         <div className="saved-actions">
-          <button type="button" onClick={handleRemove} disabled={removal === "pending"}
+          <button type="button" onClick={onRemove}
             aria-label={`Remove ${title} from saved`}>
-            {removal === "pending" ? "Removing…" : "Remove from saved"}
+            Remove from saved
           </button>
           {/* TODO: Replace this button with the (hopefully) reusable RegisterButton component once it’s available. */}
           <button type="button" className="primary-button" onClick={() => setShowNotice(true)}>
             Register
           </button>
         </div>
-        {removal === "failed" && <p role="alert">Couldn’t remove this activity. Please try again.</p>}
         {showNotice && <p role="status">Registration is not available yet.</p>}
       </div>
     </article>
@@ -66,24 +54,8 @@ function SavedCard({ activity, onRemove }) {
 }
 
 function SavedActivities() {
-  const [saved, setSaved] = useState([]);
-  const [status, setStatus] = useState("loading");
+  const [saved, setSaved] = useState(() => savedActivities.map(formatActivity));
   const [query, setQuery] = useState("");
-
-  useEffect(() => {
-    if (status !== "loading") return;
-    let ignore = false;
-    getSavedActivities()
-      .then(activities => {
-        if (ignore) return;
-        setSaved(activities.map(formatActivity));
-        setStatus("ready");
-      })
-      .catch(() => {
-        if (!ignore) setStatus("failed");
-      });
-    return () => { ignore = true; };
-  }, [status]);
 
   useEffect(() => {
     function updatePrintTime() {
@@ -125,19 +97,10 @@ function SavedActivities() {
           </div>
         </header>
         <p>Your favourite activities, all in one place. Come back whenever you’re ready to join.</p>
-        {status === "loading" && <p className="saved-count" role="status">Loading saved activities…</p>}
-        {status === "failed" && (
-          <p className="saved-count" role="alert">
-            Couldn’t load your saved activities.{" "}
-            <button type="button" onClick={() => setStatus("loading")}>Try again</button>
-          </p>
-        )}
-        {status === "ready" && (
-          <p className="saved-count" role="status">
-            {visible.length} saved {visible.length === 1 ? "activity" : "activities"}
-            {query && <> matching “{query}” <button type="button" onClick={() => setQuery("")}>Clear search</button></>}
-          </p>
-        )}
+        <p className="saved-count" role="status">
+          {visible.length} saved {visible.length === 1 ? "activity" : "activities"}
+          {query && <> matching “{query}” <button type="button" onClick={() => setQuery("")}>Clear search</button></>}
+        </p>
         {visible.map(activity => (
           <SavedCard
             key={activity.id}

@@ -12,6 +12,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import { apiRequest } from "../services/api";
+import { savedActivities } from "./savedActivitiesData";
 
 function formatCost(cost) {
   if (cost === null || cost === undefined) return "Cost not specified";
@@ -40,7 +41,8 @@ export default function ActivityDetails() {
 
     async function loadActivity() {
       try {
-        const activityData = await apiRequest(`/api/activities/${activityId}/`);
+        const activityData = savedActivities.find(({ id }) => id === activityId)
+          ?? await apiRequest(`/api/activities/${activityId}/`);
         const organiserData = activityData.organiser || null;
 
         if (active) {
