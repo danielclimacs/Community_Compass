@@ -35,7 +35,6 @@ function PasswordField({ name, label, placeholder, autoComplete }) {
 
 export default function AuthPage({ register = false }) {
   const [message, setMessage] = useState("");
-  const [pending, setPending] = useState(false);
   const auth = useAuth();
   const { state } = useLocation();
 
@@ -45,9 +44,8 @@ export default function AuthPage({ register = false }) {
     return <Navigate to={internal ? from : "/"} replace />;
   }
 
-  async function submit(event) {
+  function submit(event) {
     event.preventDefault();
-    if (pending || auth.status !== "ready") return;
     const form = event.currentTarget;
     const data = new FormData(form);
 
@@ -57,23 +55,7 @@ export default function AuthPage({ register = false }) {
       return;
     }
 
-    const email = data.get("email").trim();
-    const password = data.get("password");
-    setPending(true);
-    setMessage("");
-    try {
-      if (register) {
-        await auth.register({ fullName: data.get("fullName"), email, password });
-      } else {
-        await auth.login({ email, password, remember: data.has("remember") });
-      }
-    } catch (error) {
-      const details = Object.values(error.data ?? {}).flat().find(value => typeof value === "string");
-      setMessage(details || (register ? "Couldn’t create your account. Please try again."
-        : "Couldn’t sign in. Check your email and password and try again."));
-    } finally {
-      setPending(false);
-    }
+    auth.startDemo();
   }
 
   return (
@@ -81,7 +63,7 @@ export default function AuthPage({ register = false }) {
       <form className="auth-card" onSubmit={submit} onChange={() => setMessage("")}>
         <header>
           <h1>{register ? "Create Account" : "Welcome Back!"}</h1>
-          {register && <p>Join your community and discover events near you.</p>}
+          <p>Demo only. Use sample details. No account is created, and refreshing signs you out.</p>
         </header>
 
         {register && (
@@ -112,21 +94,15 @@ export default function AuthPage({ register = false }) {
           />
         ) : (
           <div className="auth-options">
-            <label><input type="checkbox" name="remember" /> Remember me</label>
             <button type="button" onClick={() => setMessage("Password recovery is not available yet.")}>
               Forgot password?
             </button>
           </div>
         )}
 
-        {auth.status === "failed" && (
-          <p className="auth-message" role="alert">
-            Couldn’t connect to the sign-in service. <button type="button" onClick={auth.retry}>Try again</button>
-          </p>
-        )}
         {message && <p className="auth-message" role="alert">{message}</p>}
-        <button className="primary-button auth-submit" type="submit" disabled={pending || auth.status !== "ready"}>
-          {pending ? "Please wait…" : register ? "Create Account" : "Sign In"}
+        <button className="primary-button auth-submit" type="submit">
+          {register ? "Create Account" : "Sign In"}
         </button>
         <p className="auth-switch">
           {register ? "Already a member? " : "Not a member? "}
