@@ -27,6 +27,15 @@ class ActivityViewSet(viewsets.ModelViewSet):
             .order_by("date")
         )
         params = self.request.query_params
+        mine = params.get("mine", "").strip().lower() in ("true", "1", "yes")
+
+        if mine:
+            if self.request.user.is_authenticated and hasattr(self.request.user, "organiser_profile"):
+                queryset = queryset.filter(organiser=self.request.user.organiser_profile)
+            else:
+                queryset = queryset.none()
+        elif self.action == "list":
+            queryset = queryset.filter(date__gte=timezone.now())
 
         # keyword search
         search = params.get("search", "").strip()
@@ -67,23 +76,15 @@ class ActivityViewSet(viewsets.ModelViewSet):
         cost_param = params.get("cost", "").strip().lower()
         free_only = params.get("free_only", "").strip().lower() in ("true", "1", "yes")
         if cost_param == "free" or free_only:
-            queryset = queryset.filter(Q(cost=0) | Q(cost__isnull=True))
+            queryset = queryset.filter(cost=0)
 
         max_cost = params.get("max_cost", "").strip()
         if max_cost:
             try:
                 max_cost_val = Decimal(max_cost)
-                queryset = queryset.filter(Q(cost__lte=max_cost_val) | Q(cost__isnull=True))
+                queryset = queryset.filter(cost__lte=max_cost_val)
             except InvalidOperation:
                 raise ValidationError({"max_cost": "Must be a valid number."})
-
-        # organiser dashboard filter (?mine=true)
-        mine = params.get("mine", "").strip().lower() in ("true", "1", "yes")
-        if mine:
-            if self.request.user.is_authenticated and hasattr(self.request.user, "organiser_profile"):
-                queryset = queryset.filter(organiser=self.request.user.organiser_profile)
-            else:
-                queryset = queryset.none()
 
         return queryset
 

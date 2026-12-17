@@ -17,6 +17,10 @@ class IsOrganiserOwnerOrReadOnly(permissions.BasePermission):
             self.message = "Authentication required."
             return False
 
+        if request.method == "POST" and not hasattr(request.user, "organiser_profile"):
+            self.message = "An organiser profile is required to create activities."
+            return False
+
         if request.user.is_staff:
             return True
 
